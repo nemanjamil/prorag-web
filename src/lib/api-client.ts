@@ -30,7 +30,9 @@ async function handleResponse<T>(response: Response): Promise<T> {
     throw new ApiClientError(response.status, message, details);
   }
   if (response.status === 204) return undefined as T;
-  return response.json();
+  const text = await response.text();
+  if (!text) return undefined as T;
+  return JSON.parse(text) as T;
 }
 
 export async function get<T>(path: string): Promise<T> {

@@ -1,4 +1,3 @@
-import { Info } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -20,9 +19,6 @@ interface QuerySettingsProps {
 
 export function QuerySettings({ settings, onChange, disabled }: QuerySettingsProps) {
   const { data: documents } = useDocuments();
-
-  const strategyDescription =
-    QUERY_STRATEGY_DESCRIPTIONS[settings.queryStrategy as keyof typeof QUERY_STRATEGY_DESCRIPTIONS];
 
   return (
     <Card>
@@ -70,14 +66,10 @@ export function QuerySettings({ settings, onChange, disabled }: QuerySettingsPro
               <SelectItem value="step_back">Step-Back</SelectItem>
             </SelectContent>
           </Select>
+          <p className="text-xs text-muted-foreground">
+            {QUERY_STRATEGY_DESCRIPTIONS[settings.queryStrategy as keyof typeof QUERY_STRATEGY_DESCRIPTIONS]}
+          </p>
         </div>
-
-        {strategyDescription && (
-          <div className="flex items-start gap-2 rounded-md bg-muted/50 p-2.5">
-            <Info className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-            <p className="text-xs text-muted-foreground">{strategyDescription}</p>
-          </div>
-        )}
 
         {/* Reranker Toggle */}
         <div className="flex items-center justify-between">

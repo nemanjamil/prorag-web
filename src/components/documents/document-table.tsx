@@ -28,9 +28,18 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
 import { useDocuments, useDeleteDocument } from '@/hooks/use-documents';
 import { DocumentStatusBadge } from './document-status-badge';
+import { LightragStatusBadge } from './lightrag-status-badge';
 import { formatFileSize, formatDate } from '@/lib/format';
+import type { UploadDestination } from '@/types/enums';
+
+const DESTINATION_CONFIG: Record<UploadDestination, { label: string; variant: 'default' | 'secondary' | 'outline' }> = {
+  prorag: { label: 'ProRAG', variant: 'secondary' },
+  lightrag: { label: 'LightRAG', variant: 'outline' },
+  both: { label: 'Both', variant: 'default' },
+};
 import { useState } from 'react';
 
 export function DocumentTable() {
@@ -92,6 +101,7 @@ export function DocumentTable() {
             <TableHeader>
               <TableRow>
                 <TableHead>Filename</TableHead>
+                <TableHead>Destination</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="hidden sm:table-cell">Strategy</TableHead>
                 <TableHead className="hidden md:table-cell">Chunks</TableHead>
@@ -112,7 +122,21 @@ export function DocumentTable() {
                     </Link>
                   </TableCell>
                   <TableCell>
-                    <DocumentStatusBadge status={doc.status} />
+                    {(() => {
+                      const dest = doc.uploadDestination || 'prorag';
+                      const config = DESTINATION_CONFIG[dest];
+                      return (
+                        <Badge variant={config.variant} className="text-xs">
+                          {config.label}
+                        </Badge>
+                      );
+                    })()}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1.5">
+                      <DocumentStatusBadge status={doc.status} />
+                      <LightragStatusBadge status={doc.lightragStatus} />
+                    </div>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell capitalize">
                     {doc.chunkStrategy}

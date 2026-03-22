@@ -27,3 +27,20 @@ export const QueryStrategy = {
   STEP_BACK: 'step_back',
 } as const;
 export type QueryStrategy = (typeof QueryStrategy)[keyof typeof QueryStrategy];
+
+export const UploadDestination = {
+  PRORAG: 'prorag',
+  LIGHTRAG: 'lightrag',
+  BOTH: 'both',
+} as const;
+export type UploadDestination = (typeof UploadDestination)[keyof typeof UploadDestination];
+
+export const LightragStatus = {
+  UPLOADING: 'uploading',
+  STANDARDIZING: 'standardizing',
+  PROCESSING: 'processing',
+  SUCCESS: 'success',
+  DUPLICATED: 'duplicated',
+  FAILURE: 'failure',
+} as const;
+export type LightragStatus = (typeof LightragStatus)[keyof typeof LightragStatus];

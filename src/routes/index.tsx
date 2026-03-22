@@ -8,6 +8,7 @@ import { ExperimentsPage } from '@/pages/experiments/experiments-page';
 import { CostsPage } from '@/pages/costs/costs-page';
 import { EvaluationPage } from '@/pages/evaluation/evaluation-page';
 import { ChunkingPlaygroundPage } from '@/pages/chunking-playground/chunking-playground-page';
+import { MiddlewarePage } from '@/pages/middleware/middleware-page';
 
 export const router = createBrowserRouter([
   {
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { path: 'costs', element: <CostsPage /> },
       { path: 'evaluation', element: <EvaluationPage /> },
       { path: 'chunking-playground', element: <ChunkingPlaygroundPage /> },
+      { path: 'middleware', element: <MiddlewarePage /> },
     ],
   },
 ]);

@@ -21,7 +21,8 @@ import { DocumentStatusBadge } from '@/components/documents/document-status-badg
 import { ChunkStats } from '@/components/documents/chunk-stats';
 import { ChunkViewer } from '@/components/documents/chunk-viewer';
 import { formatFileSize, formatDate } from '@/lib/format';
-import { DocumentStatus } from '@/types/enums';
+import { DocumentStatus, UploadDestination } from '@/types/enums';
+import { StandardizationComparison } from '@/components/documents/standardization-comparison';
 
 export function DocumentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -148,6 +149,11 @@ export function DocumentDetailPage() {
           isLoading={chunksLoading}
           totalChunks={document.chunkCount}
         />
+      )}
+
+      {(document.uploadDestination === UploadDestination.LIGHTRAG ||
+        document.uploadDestination === UploadDestination.BOTH) && (
+        <StandardizationComparison documentId={documentId} />
       )}
 
       {document.status === DocumentStatus.ERROR && document.errorMessage && (

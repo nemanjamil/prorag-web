@@ -1,4 +1,4 @@
-import type { ChunkStrategy, DocumentStatus } from './enums';
+import type { ChunkStrategy, DocumentStatus, UploadDestination } from './enums';
 
 export interface Document {
   id: number;
@@ -13,8 +13,20 @@ export interface Document {
   qdrantCollection: string;
   status: DocumentStatus;
   errorMessage: string | null;
+  uploadDestination: UploadDestination;
+  lightragTrackId: string | null;
+  lightragStatus: string | null;
+  originalText: string | null;
+  standardizedData: Record<string, unknown> | null;
+  standardizedText: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface StandardizationComparison {
+  originalText: string | null;
+  standardizedData: Record<string, unknown> | null;
+  standardizedText: string | null;
 }
 
 export interface Chunk {
@@ -30,6 +42,7 @@ export interface UploadDocumentParams {
   chunkStrategy: ChunkStrategy;
   chunkSize: number;
   chunkOverlap: number;
+  uploadDestination?: UploadDestination;
 }
 
 export interface UploadDocumentResponse {
@@ -54,4 +67,24 @@ export interface ChunkStats {
 export interface PreviewChunksResponse {
   chunks: Chunk[];
   stats: ChunkStats;
+}
+
+export interface LightragUploadResponse {
+  trackId: string | null;
+  status: string;
+  message: string;
+  standardizedData?: Record<string, unknown>;
+}
+
+export interface LightragTrackStatus {
+  track_id: string;
+  documents: Array<{
+    id: string;
+    status: string;
+    content_summary: string;
+    chunks_count?: number;
+    error_msg?: string;
+  }>;
+  total_count: number;
+  status_summary: Record<string, number>;
 }

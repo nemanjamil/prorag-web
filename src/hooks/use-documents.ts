@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { get, del } from '@/lib/api-client';
-import type { Document } from '@/types/document';
+import type { Document, StandardizationComparison } from '@/types/document';
 
 export function useDocuments() {
   return useQuery({
@@ -13,6 +13,14 @@ export function useDocument(id: number) {
   return useQuery({
     queryKey: ['documents', id],
     queryFn: () => get<Document>(`/documents/${id}`),
+  });
+}
+
+export function useStandardizationComparison(id: number, enabled: boolean) {
+  return useQuery({
+    queryKey: ['documents', id, 'standardization'],
+    queryFn: () => get<StandardizationComparison>(`/documents/${id}/standardization`),
+    enabled,
   });
 }
 

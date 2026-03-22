@@ -11,6 +11,9 @@ export function useUploadDocument() {
       formData.append('chunkStrategy', params.chunkStrategy);
       formData.append('chunkSize', params.chunkSize.toString());
       formData.append('chunkOverlap', params.chunkOverlap.toString());
+      if (params.uploadDestination) {
+        formData.append('uploadDestination', params.uploadDestination);
+      }
       return upload<UploadDocumentResponse>('/documents/upload', formData);
     },
     onSuccess: () => {
